@@ -9,7 +9,7 @@ from ...data import TOL, DIRECTIONS, EDGE_1, k, n_1, n_2, planewave
 @pytest.mark.parametrize('d_n', DIRECTIONS)
 def test_Iuv_segment(d_m, d_n):
     I_exact = exact.I_uv(segment=EDGE_1, d_u=d_n, d_v=d_m, k=k, n_u=n_1, n_v=n_2)
-    I_num = numerical.I_uv_segment(segment=EDGE_1, d_u=d_n, d_v=d_m, k=k, n_u=n_1, n_v=n_2)
+    I_num = numerical.I_uv_segment_scipy(segment=EDGE_1, d_u=d_n, d_v=d_m, k=k, n_u=n_1, n_v=n_2)
     assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
 
 @pytest.mark.parametrize('d_m', DIRECTIONS)
