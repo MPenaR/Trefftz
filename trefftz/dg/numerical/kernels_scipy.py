@@ -31,15 +31,14 @@ def I_uv_arc(arc, k: float, d_u: float_array, d_v: float_array, n_u: float | com
     theta_1 = arc["theta_1"]
     theta_2 = arc["theta_2"]
     R = arc["R"]
-    
-    t = np.linspace(theta_1, theta_2, N_POINTS)
-    u_r = np.column_stack([np.cos(t), np.sin(t)])
-    x = R*u_r
+
+    u_r = lambda theta: np.array([np.cos(theta), np.sin(theta)])
+    x = lambda theta: R*u_r(theta)
     J = R
-    x = lambda t: P + l*t*T
-    
+
     u, v, du_dn, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
-    I = np.trapezoid(u*np.conj(v), t)*J  # int u*conj(v) dl 
+    integrand = lambda theta: u(theta)*np.conj(v(theta))*J
+    I, _ = Int(integrand, theta_1, theta_2, complex_func=True) 
     return I
 
 
@@ -61,15 +60,14 @@ def I_duv_arc(arc, k: float, d_u: float_array, d_v: float_array, n_u: float | co
     theta_2 = arc["theta_2"]
     R = arc["R"]
 
-    t = np.linspace(theta_1, theta_2, N_POINTS)
-    u_r = np.column_stack([np.cos(t), np.sin(t)])
-    x = R*u_r
+    u_r = lambda theta: np.array([np.cos(theta), np.sin(theta)])
+    x = lambda theta: R*u_r(theta)
     J = R
-    _, v, du_dn, _ = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
 
-    I = np.trapezoid(du_dn*np.conj(v), t)*J  # int du/dn*conj(v) dl 
+    u, v, du_dn, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
+    integrand = lambda theta: du_dn(theta)*np.conj(v(theta))*J
+    I, _ = Int(integrand, theta_1, theta_2, complex_func=True) 
     return I
-
 
 def I_udv_segment(segment, k: float, d_u: float_array, d_v: float_array, n_u: float | complex = 1., n_v: float | complex = 1.) -> complex:
     P = segment["P"]
@@ -88,13 +86,13 @@ def I_udv_arc(arc, k: float, d_u: float_array, d_v: float_array, n_u: float | co
     theta_2 = arc["theta_2"]
     R = arc["R"]
 
-    t = np.linspace(theta_1, theta_2, N_POINTS)
-    u_r = np.column_stack([np.cos(t), np.sin(t)])
-    x = R*u_r
+    u_r = lambda theta: np.array([np.cos(theta), np.sin(theta)])
+    x = lambda theta: R*u_r(theta)
     J = R
-    u, _, _, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
 
-    I = np.trapezoid(u*np.conj(dv_dn), t)*J  # int u*conj(dv/dn) dl 
+    u, v, du_dn, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
+    integrand = lambda theta: u(theta)*np.conj(dv_dn(theta))*J
+    I, _ = Int(integrand, theta_1, theta_2, complex_func=True) 
     return I
 
 def I_dudv_segment(segment, k: float, d_u: float_array, d_v: float_array, n_u: float | complex = 1., n_v: float | complex = 1.) -> complex:
@@ -115,13 +113,13 @@ def I_dudv_arc(arc, k: float, d_u: float_array, d_v: float_array, n_u: float | c
     theta_2 = arc["theta_2"]
     R = arc["R"]
 
-    t = np.linspace(theta_1, theta_2, N_POINTS)
-    u_r = np.column_stack([np.cos(t), np.sin(t)])
-    x = R*u_r
+    u_r = lambda theta: np.array([np.cos(theta), np.sin(theta)])
+    x = lambda theta: R*u_r(theta)
     J = R
 
-    _, _, du_dn, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
-    I = np.trapezoid(du_dn*np.conj(dv_dn), t)*J  # int u*conj(dv/dn) dl 
+    u, v, du_dn, dv_dn = create_numerical_functions(x, k, d_u, d_v, u_r, n_u, n_v)
+    integrand = lambda theta: du_dn(theta)*np.conj(dv_dn(theta))*J
+    I, _ = Int(integrand, theta_1, theta_2, complex_func=True) 
     return I
 
 def I_pw_v_segment(segment,  k: float, planewave: PlaneWave, d_v: float_array, n_v: float | complex = 1.) -> complex:
