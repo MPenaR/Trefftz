@@ -27,20 +27,6 @@ def I_uv_segment(segment,  k: float, d_u: float_array, d_v: float_array, n_u: fl
     I = np.trapezoid(u*np.conj(v), t)*J  # int u*conj(v) dl 
     return I
 
-def I_uv_segment_scipy(segment,  k: float, d_u: float_array, d_v: float_array, n_u: float | complex = 1., n_v: float | complex = 1.) -> complex:
-    P = segment["P"]
-    T = segment["T"]
-    l = segment["l"]
-    N = segment["N"]
-
-    x = lambda t: P + l*t*T
-    u = lambda t: np.exp(1j*k*np.dot(x(t), n_u*d_u))
-    v = lambda t: np.exp(1j*k*np.dot(x(t), n_v*d_v))
-        
-    integrand = lambda t: u(t)*np.conj(v(t))*l
-    I = Int(integrand, 0, 1, complex_func=True) 
-    return I
-
 
 def I_uv_arc(arc, k: float, d_u: float_array, d_v: float_array, n_u: float | complex = 1., n_v: float | complex = 1.) -> complex:
     theta_1 = arc["theta_1"]
