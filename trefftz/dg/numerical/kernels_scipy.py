@@ -2,7 +2,6 @@ import numpy as np
 from trefftz.numpy_types import float_array
 from trefftz.dg.exact import PlaneWave
 from scipy.integrate import quad as Int
-N_POINTS = int(1E6)
 
 
 def create_numerical_functions(x: float_array, k: float, d_u: float_array, d_v: float_array, N: float_array, n_u: float | complex = 1., n_v: float | complex = 1.):

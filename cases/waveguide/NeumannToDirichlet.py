@@ -2,10 +2,23 @@ from numpy import pi, exp, sinc, dot, array, cos
 from numpy.lib.scimath import sqrt
 from trefftz.numpy_types import float_array
 from enum import IntEnum
+from typing import Callable
 
 class PropagationDirection(IntEnum): 
     LEFT = -1
     RIGHT = +1
+
+def PI(segment, F: Callable[[float], complex], k: float, H: float, t: int) -> complex:
+    ## currently only implemented for F being a localized plane wave
+    M = segment["M"]
+    l = segment["l"]
+    if t == 0:
+        I =  l/sqrt(H)*exp(1j*k*dot(d, M))*sinc(k*l/(2*pi)*d[...,1])
+    else: 
+        I = l/sqrt(2*H)*exp(1j*k*dot(d, M))*(exp( 1j*t*pi*M[1]/H)*sinc(l/(2*H)*(t + k*H*d[..., 1]/pi)) +
+                                             exp(-1j*t*pi*M[1]/H)*sinc(l/(2*H)*(t - k*H*d[..., 1]/pi)))
+    return I
+
 
 def Fu(edge, d: float_array, k: float, H: float, t: int) -> complex:
     r'''
