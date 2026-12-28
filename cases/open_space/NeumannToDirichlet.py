@@ -2,6 +2,29 @@ from trefftz.numpy_types import float_array
 from numpy import exp, atan2, sqrt, pi, conj
 from scipy.special import jv, jvp, hankel1, h1vp
 
+
+def PI(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
+    r'''
+    Fourier coefficients of u
+    '''
+
+    theta_1 = arc["theta_1"]
+    theta_2 = arc["theta_2"]
+    R = arc["R"]
+
+    phi = atan2(d[..., 1], d[..., 0])
+
+    def primitive(theta: float) -> complex:
+        I = 1j**t*exp(-1j*phi*t)*(jv(t, k*R)*theta + sum( 1j**p/(1j*p)*(jv(p+t, k*R)*exp( 1j*p*(theta - phi))
+                                                              - (-1)**t*jv(p-t, k*R)*exp(-1j*p*(theta - phi))) for p in range(1, JA_modes)))
+        return I
+
+    I = (primitive(theta=theta_2) - primitive(theta=theta_1))/sqrt(2*pi)
+
+    return I*R
+
+
+
 def Fu(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
     r'''
     Fourier coefficients of u

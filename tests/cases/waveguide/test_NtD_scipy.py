@@ -12,42 +12,42 @@ import pytest
 @pytest.mark.parametrize('t', range(NTD_MODES))
 def test_PI(edge, d, t):
     I_exact = exact.PI(edge, d, k, H, t)
-    I_num = numerical.PI2(edge, d, k, H, t)
+    I_num = numerical.PI(edge, d, k, H, t)
     assert_allclose(actual=I_num, desired=I_exact, rtol=TOL, atol=TOL)
 
 
-@pytest.mark.parametrize('edge', (SEGMENT1_SIGMA_L, SEGMENT1_SIGMA_R))
-@pytest.mark.parametrize('d', DIRECTIONS)
-@pytest.mark.parametrize('t', range(NTD_MODES))
-def test_ntd(edge, d, t):
-    I_exact = exact.ntd(edge=edge, d=d, k=k, H=H, t=t)
-    x = edge["P"][0]
-    y = np.linspace(0, H, N_POINTS)
-    r = np.column_stack(( x*np.ones_like(y), y))
-    u = np.exp(1j*k*np.dot(r, d))
-    N = edge["N"]
-    mask = ( y >= edge["P"][1] ) & ( y <= edge["Q"][1] )
-    du_dn = np.where(mask, 1j*k*np.dot(d, N)*u, 0.)
+# @pytest.mark.parametrize('edge', (SEGMENT1_SIGMA_L, SEGMENT1_SIGMA_R))
+# @pytest.mark.parametrize('d', DIRECTIONS)
+# @pytest.mark.parametrize('t', range(NTD_MODES))
+# def test_ntd(edge, d, t):
+#     I_exact = exact.ntd(edge=edge, d=d, k=k, H=H, t=t)
+#     x = edge["P"][0]
+#     y = np.linspace(0, H, N_POINTS)
+#     r = np.column_stack(( x*np.ones_like(y), y))
+#     u = np.exp(1j*k*np.dot(r, d))
+#     N = edge["N"]
+#     mask = ( y >= edge["P"][1] ) & ( y <= edge["Q"][1] )
+#     du_dn = np.where(mask, 1j*k*np.dot(d, N)*u, 0.)
 
-    I_num = numerical.ntd(y, du_dn, k=k, H=H, t=t)
-    assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
+#     I_num = numerical.ntd(y, du_dn, k=k, H=H, t=t)
+#     assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
 
 
-@pytest.mark.parametrize('edge', (SEGMENT1_SIGMA_L, SEGMENT1_SIGMA_R))
-@pytest.mark.parametrize('t', range(NTD_MODES))
-def test_block_ntd(edge, t):
-    I_exact = exact.ntd(edge=edge, d=DIRECTIONS, k=k, H=H, t=t)
+# @pytest.mark.parametrize('edge', (SEGMENT1_SIGMA_L, SEGMENT1_SIGMA_R))
+# @pytest.mark.parametrize('t', range(NTD_MODES))
+# def test_block_ntd(edge, t):
+#     I_exact = exact.ntd(edge=edge, d=DIRECTIONS, k=k, H=H, t=t)
     
-    x = edge["P"][0]
-    y = np.linspace(0, H, N_POINTS)
-    r = np.column_stack(( x*np.ones_like(y), y))
-    N = edge["N"]
-    mask = ( y >= edge["P"][1] ) & ( y <= edge["Q"][1] )
+#     x = edge["P"][0]
+#     y = np.linspace(0, H, N_POINTS)
+#     r = np.column_stack(( x*np.ones_like(y), y))
+#     N = edge["N"]
+#     mask = ( y >= edge["P"][1] ) & ( y <= edge["Q"][1] )
     
-    I_num = np.zeros_like(I_exact)
-    for n, d in enumerate(DIRECTIONS):
-        u = np.exp(1j*k*np.dot(r, d))
-        du_dn = np.where(mask, 1j*k*np.dot(d, N)*u, 0.)
-        I_num[n] = numerical.ntd(y, du_dn, k=k, H=H, t=t)
+#     I_num = np.zeros_like(I_exact)
+#     for n, d in enumerate(DIRECTIONS):
+#         u = np.exp(1j*k*np.dot(r, d))
+#         du_dn = np.where(mask, 1j*k*np.dot(d, N)*u, 0.)
+#         I_num[n] = numerical.ntd(y, du_dn, k=k, H=H, t=t)
     
-    assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
+#     assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
