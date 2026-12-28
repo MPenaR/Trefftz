@@ -16,6 +16,20 @@ def test_IuNv(edges, d_m, d_n):
     assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
 
 
+
+@pytest.mark.parametrize('edges', [(SEGMENT1_SIGMA_L, SEGMENT2_SIGMA_L),
+                                   (SEGMENT1_SIGMA_R, SEGMENT2_SIGMA_R)])
+@pytest.mark.parametrize('d_m', DIRECTIONS)
+@pytest.mark.parametrize('d_n', DIRECTIONS)
+def test_IuNv2(edges, d_m, d_n):
+    edge_u, edge_v = edges
+    I_exact = exact.I_uNv(segment_u=edge_u, segment_v=edge_v, d_u=d_n, d_v=d_m, k=k, H=H, NtD_modes= NTD_MODES)
+    I_num = numerical.I_uNv2(segment_u=edge_u, segment_v=edge_v, d_u=d_n, d_v=d_m, k=k, H=H, NtD_modes= NTD_MODES)
+    assert_allclose(I_num, I_exact, rtol=TOL, atol=TOL)
+
+
+
+
 @pytest.mark.parametrize('edges', [(SEGMENT1_SIGMA_L, SEGMENT2_SIGMA_L),
                                    (SEGMENT1_SIGMA_R, SEGMENT2_SIGMA_R)])
 @pytest.mark.parametrize('d_m', DIRECTIONS)
