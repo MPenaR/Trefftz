@@ -5,7 +5,7 @@ from cases.waveguide.NeumannToDirichlet import beta
 from typing import Callable
 from trefftz.numpy_types import float_array
 
-def PI(f: Callable[[float], complex], k: float, H: float, t: int) -> complex:
+def PI_old(f: Callable[[float], complex], k: float, H: float, t: int) -> complex:
     if t == 0:
         F, _ =  Int(lambda y: f(y)*1/np.sqrt(H), 0, H, complex_func=True)
     else:
@@ -13,7 +13,7 @@ def PI(f: Callable[[float], complex], k: float, H: float, t: int) -> complex:
     return F
 
 
-def PI2(segment, d: float_array, k: float, H: float, n: int) -> complex:
+def PI(segment, d: float_array, k: float, H: float, n: int) -> complex:
     ''' currently only implemented for F being a localized plane wave
     '''
     M = segment["M"]
