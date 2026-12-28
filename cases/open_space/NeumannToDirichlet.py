@@ -23,6 +23,26 @@ def PI(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
 
     return I*R
 
+def PI_d(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
+    r'''
+    Fourier coefficients of du/dn
+    '''
+    theta_1 = arc["theta_1"]
+    theta_2 = arc["theta_2"]
+    R = arc["R"]
+
+    phi = atan2(d[..., 1], d[..., 0])
+
+    def primitive(theta: float) -> complex:
+        I = -1j*exp(-1j*t*phi)*1j**t*(jvp(t, k*R)*theta +
+                                          sum( 1j**p/(1j*p)*(jvp(p+t, k*R)*exp( 1j*p*(theta - phi))
+                                                    -(-1)**t*jvp(p-t, k*R)*exp(-1j*p*(theta - phi)) ) for p in range(1, JA_modes)))
+        return I
+
+    I = 1j*k*(primitive(theta=theta_2) - primitive(theta=theta_1))/sqrt(2*pi)
+    return R*I
+
+
 
 
 def Fu(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:

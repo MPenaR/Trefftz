@@ -16,6 +16,15 @@ def test_PI(arc, d, t):
     assert_allclose(actual=I_num, desired=I_exact, rtol=TOL, atol=TOL)
 
 
+@pytest.mark.parametrize('arc', (ARC1_SIGMA, ARC2_SIGMA))
+@pytest.mark.parametrize('d', DIRECTIONS)
+@pytest.mark.parametrize('t', range(NTD_MODES))
+def test_PI_d(arc, d, t):
+    I_exact = exact.PI_d(arc, d, k, t, JACOBI_ANGER_MODES)
+    I_num = numerical.PI_d(arc, d, k, t)
+    assert_allclose(actual=I_num, desired=I_exact, rtol=TOL, atol=TOL)
+
+
 # @pytest.mark.parametrize('edge', (SEGMENT1_SIGMA_L, SEGMENT1_SIGMA_R))
 # @pytest.mark.parametrize('d', DIRECTIONS)
 # @pytest.mark.parametrize('t', range(NTD_MODES))
