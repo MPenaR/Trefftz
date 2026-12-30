@@ -17,7 +17,7 @@ def PI(arc, d: float_array, k: float, n: int) -> complex:
     f = lambda theta: np.exp(1j*k*np.dot(d, x(theta)))
 
     F, _ = Int(lambda theta: f(theta)*conj(np.exp(1j*n*theta)), theta_1, theta_2, complex_func=True )
-    return F*R/sqrt(2*pi)
+    return F/sqrt(2*pi)
 
 def PI_d(arc, d: float_array, k: float, n: int) -> complex:
     ''' currently only implemented for F being a localized plane wave
@@ -34,7 +34,7 @@ def PI_d(arc, d: float_array, k: float, n: int) -> complex:
     f = lambda theta: 1j*k*np.dot(d, N(theta))*np.exp(1j*k*np.dot(d, x(theta)))
 
     F, _ = Int(lambda theta: f(theta)*conj(np.exp(1j*n*theta)), theta_1, theta_2, complex_func=True )
-    return F*R/sqrt(2*pi)
+    return F/sqrt(2*pi)
 
 
 

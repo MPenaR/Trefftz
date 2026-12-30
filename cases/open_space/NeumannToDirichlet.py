@@ -2,6 +2,9 @@ from trefftz.numpy_types import float_array
 from numpy import exp, atan2, sqrt, pi, conj
 from scipy.special import jv, jvp, hankel1, h1vp
 
+def beta(k: float, n: int, R: float):
+    return k*h1vp(n, k*R)/hankel1(n, k*R)
+
 
 def PI(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
     r'''
@@ -21,7 +24,7 @@ def PI(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
 
     I = (primitive(theta=theta_2) - primitive(theta=theta_1))/sqrt(2*pi)
 
-    return I*R
+    return I
 
 def PI_d(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
     r'''
@@ -40,7 +43,7 @@ def PI_d(arc, d: float_array, k: float, t: int, JA_modes: int) -> complex:
         return I
 
     I = 1j*k*(primitive(theta=theta_2) - primitive(theta=theta_1))/sqrt(2*pi)
-    return R*I
+    return I
 
 
 

@@ -1,52 +1,48 @@
 from trefftz.numpy_types import float_array    
-from cases.open_space.numerical_scipy.NtD import PI
+from cases.open_space.numerical_scipy.NtD import PI, PI_d
 from scipy.special import hankel1, h1vp
 from numpy import conj, dot
 
-def beta(k: float, n: int, R: float):
-    return k*hankel1(n, k*R)/h1vp(n, k*R)
+from cases.open_space.NeumannToDirichlet import beta
 
-def I_uNv(segment_u, segment_v, d_u: float_array, d_v: float_array, k: float, H: float, NtD_modes: int) -> complex:
+def I_uNv(arc_u, arc_v, d_u: float_array, d_v: float_array, k: float, NtD_modes: int) -> complex:
 
-    N_v = segment_v["N"]
+    R = arc_u["R"]
+    I = 0.
+    for n in range (-NtD_modes, NtD_modes+1):
+        I += PI(arc_u, d_u, k, n)*conj(PI_d(arc_v, d_v, k, n)/beta(k, n, R))
+
+    return I*R
+
+
+def I_Nuv(arc_u, arc_v, d_u: float_array, d_v: float_array, k: float, NtD_modes: int) -> complex:
+
+    R = arc_u["R"]
 
     I = 0.
     for n in range (-NtD_modes, NtD_modes+1):
-        I += PI(segment_u, d_u, k, H, n)*conj(PI_d(segment_v, d_v, k, H, n)/(1j*beta(k, H, n)))
+        I += PI_d(arc_u, d_u, k, n)/beta(k, n, R)*conj(PI(arc_v, d_v, k, n))
 
-    return I
-
-
-def I_Nuv(segment_u, segment_v, d_u: float_array, d_v: float_array, k: float, H: float, NtD_modes: int) -> complex:
-
-    N_u = segment_u["N"]
-
-    I = 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, 0)/(1j*beta(k, H, 0))*conj(PI(segment_v, d_v, k, H, 0))
-    for n in range (1, NtD_modes):
-        I += 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, n)/(1j*beta(k, H, n))*conj(PI(segment_v, d_v, k, H, n))
-
-    return I
+    return I*R
 
 
-def I_NuNv(segment_u, segment_v, d_u: float_array, d_v: float_array, k: float, H: float, NtD_modes: int) -> complex:
+def I_NuNv(arc_u, arc_v, d_u: float_array, d_v: float_array, k: float, NtD_modes: int) -> complex:
 
-    N_u = segment_u["N"]
-    N_v = segment_v["N"]
+    R = arc_u["R"]
 
-    I = 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, 0)/(1j*beta(k, H, 0))*conj(1j*k*dot(d_v, N_v)/(1j*beta(k, H, 0))*PI(segment_v, d_v, k, H, 0))
-    for n in range (1, NtD_modes):
-        I += 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, n)/(1j*beta(k, H, n))*conj(1j*k*dot(d_v, N_v)/(1j*beta(k, H, n))*PI(segment_v, d_v, k, H, n))
+    I = 0.
+    for n in range (-NtD_modes, NtD_modes+1):
+        I += PI_d(arc_u, d_u, k, n)/beta(k, n, R)*conj(PI_d(arc_v, d_v, k, n)/beta(k, n, R))
 
-    return I
+    return I*R
 
 
-def I_Nudv(segment_u, segment_v, d_u: float_array, d_v: float_array, k: float, H: float, NtD_modes: int) -> complex:
+def I_Nudv(arc_u, arc_v, d_u: float_array, d_v: float_array, k: float, NtD_modes: int) -> complex:
 
-    N_u = segment_u["N"]
-    N_v = segment_v["N"]
+    R = arc_u["R"]
 
-    I = 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, 0)/(1j*beta(k, H, 0))*conj(1j*k*dot(d_v, N_v)*PI(segment_v, d_v, k, H, 0))
-    for n in range (1, NtD_modes):
-        I += 1j*k*dot(d_u, N_u)*PI(segment_u, d_u, k, H, n)/(1j*beta(k, H, n))*conj(1j*k*dot(d_v, N_v)*PI(segment_v, d_v, k, H, n))
+    I = 0.
+    for n in range (-NtD_modes, NtD_modes+1):
+        I += PI_d(arc_u, d_u, k, n)/beta(k, n, R)*conj(PI_d(arc_v, d_v, k, n))
 
-    return I
+    return I*R
