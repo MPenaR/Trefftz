@@ -2,6 +2,21 @@ import numpy as np
 from numpy import pi, sqrt, conj
 from scipy.integrate import quad as Int
 from trefftz.numpy_types import float_array
+from typing import Callable
+from scipy.special import mathieu_cem, mathieu_sem
+
+def ce(n: int, mu: float, x: float) -> float:
+    return mathieu_cem(m=n, q=mu, x=x)[0]
+
+def se(n: int, mu: float, x: float) -> float:
+    return mathieu_sem(m=n, q=mu, x=x)[0]
+
+
+def basis(n: int, q: float) -> Callable[[float], float]:
+    if n % 2 == 0:
+        return lambda t: ce(0, q, t)
+    else:
+        return lambda t: ce(n, q, t) + se(n, q, t)
 
 
 def PI(arc, d: float_array, k: float, n: int) -> complex:
